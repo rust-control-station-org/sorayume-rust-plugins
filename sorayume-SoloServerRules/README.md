@@ -6,7 +6,7 @@ Code Lock の所有者以外によるコード入力と、寝袋・ベッドの�
 
 - 作者: `mazurk4`。バージョン: `1.2.0`。
 - 提供元: 作者本人のソース。変更前: `Solo Server Rules`、作者表記 `Mazurk4_`、`1.1.0`。
-- ライセンス: [Apex Legends Rank-Gated License (Revision 4)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
+- ライセンス: [Rust Wipe-Day License (Revision 1)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
 - 今回の変更: フォルダ名・表示名と作者の統一、拒否メッセージの日英対応。制限の判定は維持。
 - 対応: Oxide/Rust。必須の追加プラグインなし。実機確認は Rust buildid 26479619 / Oxide Core 2.0.4156。Carbon は未検証。
 - コマンド・権限: 独自の登録なし。管理者を含め、全プレイヤーに同じ制限を適用する。

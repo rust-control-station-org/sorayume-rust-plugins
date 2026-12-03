@@ -46,6 +46,6 @@ PowerPlantFuseRefill は既定でロード直後に補充します。LighthouseA
 
 ## 出典・ライセンス
 
-Wabi 以外のプラグインは [Apex Legends Rank-Gated License (Revision 4)](LICENSE) で配布しています。本文と著作権表示の維持を含む条件は [LICENSE](LICENSE) を確認してください。
+Wabi 以外のプラグインは [Rust Wipe-Day License (Revision 1)](LICENSE) で配布しています。本文と著作権表示の維持を含む条件は [LICENSE](LICENSE) を確認してください。
 
 Wabi は元の MIT License で配布しており、本文と著作権表示を [Wabi の README](sorayume-wabi/README.md) 内に掲載しています。Wabi に上記のライセンスは適用されず、ほかのプラグインに MIT License は適用されません。出典は各 README を参照してください。

@@ -7,7 +7,7 @@
 
 - 作者: `mazurk4`。バージョン: `1.0.0`。
 - 提供元: 自作。外部由来のコードなし。
-- ライセンス: [Apex Legends Rank-Gated License (Revision 4)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
+- ライセンス: [Rust Wipe-Day License (Revision 1)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
 - 対応: Oxide/Rust。必須の追加プラグインなし。Carbon は未検証。
 - 対象: Rust buildid 26479619（2026-11-09 確認）、Oxide.Rust 2.0.7894。
 

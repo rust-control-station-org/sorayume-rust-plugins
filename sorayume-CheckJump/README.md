@@ -6,7 +6,7 @@
 
 - 作者: `mazurk4`。バージョン: `1.1.0`。
 - 提供元: 作者本人のソース。変更前: `CheckJump`、作者表記 `ysaito`、`1.0.1`。
-- ライセンス: [Apex Legends Rank-Gated License (Revision 4)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
+- ライセンス: [Rust Wipe-Day License (Revision 1)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
 - 今回の変更: フォルダ名・表示名と作者の統一、日英の返信、説明文の既定高度を実装どおり20mに修正。
 - 対応: Oxide/Rust。必須の追加プラグインなし。実機確認は Rust buildid 26479619 / Oxide Core 2.0.4156。Carbon は未検証。
 - コマンド: チャットで `/jmp <SteamID/名前> [高さ]`。省略時は `20`m。

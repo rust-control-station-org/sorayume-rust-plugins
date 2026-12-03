@@ -7,7 +7,7 @@
 
 - 作者: `mazurk4`。バージョン: `1.4.0`。
 - 提供元: 作者本人のソース。変更前: `Auto Reply`、作者表記 `Mazurk4_`、`1.3.0`。
-- ライセンス: [Apex Legends Rank-Gated License (Revision 4)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
+- ライセンス: [Rust Wipe-Day License (Revision 1)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
 - 変更履歴: 1.4.0 で `!admin`・`@admin`・`admin` と返信 `Reply.Admin` を追加。1.3.1 でフォルダ名・表示名と作者を統一（既存の日英メッセージと処理は維持）。
 - 対応: Oxide/Rust。必須の追加プラグインなし。実機確認は Rust buildid 26479619 / Oxide Core 2.0.4156。Carbon は未検証。
 - 権限: 追加権限なし。プレイヤー本人の Oxide 言語設定に応じた英語・日本語で返信する。
