@@ -10,7 +10,7 @@ Rust ゲームのソロサーバー向け Oxide/uMod プラグイン集です。
 
 | プラグイン | 用途 | バージョン | 使い方 |
 | --- | --- | --- | --- |
-| AutoReply | `!vip`・`!discord`・`!kit`・`!rules` に本人だけへ自動返信 | 1.3.1 | [クイックスタート](sorayume-AutoReply/クイックスタート.md) / [詳細](sorayume-AutoReply/README.md) |
+| AutoReply | `!vip`・`!discord`・`!kit`・`!rules`・`!admin` に本人だけへ自動返信 | 1.4.0 | [クイックスタート](sorayume-AutoReply/クイックスタート.md) / [詳細](sorayume-AutoReply/README.md) |
 | CheckJump | 管理者向けの垂直テレポート | 1.1.0 | [クイックスタート](sorayume-CheckJump/クイックスタート.md) / [詳細](sorayume-CheckJump/README.md) |
 | SoloServerRules | Code Lock の他者によるコード入力と、寝袋・ベッドの他者への割り当てを制限 | 1.2.0 | [クイックスタート](sorayume-SoloServerRules/クイックスタート.md) / [詳細](sorayume-SoloServerRules/README.md) |
 | PowerPlantFuseRefill | パワープラントのヘビーヒューズ補充と状態・推定寿命の表示 | 1.0.0 | [クイックスタート](sorayume-PowerPlantFuseRefill/クイックスタート.md) / [詳細](sorayume-PowerPlantFuseRefill/README.md) |
@@ -46,4 +46,6 @@ PowerPlantFuseRefill は既定でロード直後に補充します。LighthouseA
 
 ## 出典・ライセンス
 
-出典とライセンスはプラグインごとに異なります。各 README を確認してください。Wabi は元の MIT License と著作権表示を README 内に掲載しています。その他のライセンスが未指定・未確認のプラグインに、Wabi の MIT License が適用されるものではありません。
+Wabi 以外のプラグインは [Apex Legends Rank-Gated License (Revision 4)](LICENSE) で配布しています。本文と著作権表示の維持を含む条件は [LICENSE](LICENSE) を確認してください。
+
+Wabi は元の MIT License で配布しており、本文と著作権表示を [Wabi の README](sorayume-wabi/README.md) 内に掲載しています。Wabi に上記のライセンスは適用されず、ほかのプラグインに MIT License は適用されません。出典は各 README を参照してください。

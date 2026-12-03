@@ -3,8 +3,8 @@ using ConVar;
 
 namespace Oxide.Plugins
 {
-    [Info("sorayume-AutoReply", "mazurk4", "1.3.1")]
-    [Description("Responds to specific chat triggers (!vip, !discord, !kit, !rules) using Oxide lang files.")]
+    [Info("sorayume-AutoReply", "mazurk4", "1.4.0")]
+    [Description("Responds to specific chat triggers (!vip, !discord, !kit, !rules, !admin) using Oxide lang files.")]
     public class AutoReply : RustPlugin
     {
         // -------------------------------------------------------------------
@@ -25,7 +25,10 @@ namespace Oxide.Plugins
                     "<color=#ffaa00>[Kit]</color> Kit claims (!kit) are not supported on this server.",
 
                 ["Reply.Rules"] =
-                    "<color=#ff5555>[Rules]</color> Please check the server rules on our official Discord."
+                    "<color=#ff5555>[Rules]</color> Please check the server rules on our official Discord.",
+
+                ["Reply.Admin"] =
+                    "<color=#ff9955>[Admin]</color> The admin does not play on this server. If you need help, please open a support ticket on our official Discord."
             }, this, "en");
 
 
@@ -42,7 +45,10 @@ namespace Oxide.Plugins
                     "<color=#ffaa00>[Kit]</color> 当サーバーにはキット機能（!kit）はありません。",
 
                 ["Reply.Rules"] =
-                    "<color=#ff5555>[Rules]</color> サーバールールは公式Discordをご確認ください。"
+                    "<color=#ff5555>[Rules]</color> サーバールールは公式Discordをご確認ください。",
+
+                ["Reply.Admin"] =
+                    "<color=#ff9955>[Admin]</color> adminはサーバーでプレイすることはありません。御用の際は公式Discordからsupportチケットを発行してください。"
             }, this, "ja");
         }
 
@@ -79,6 +85,12 @@ namespace Oxide.Plugins
 
                 case "!rules":
                     langKey = "Reply.Rules";
+                    break;
+
+                case "!admin":
+                case "@admin":
+                case "admin":
+                    langKey = "Reply.Admin";
                     break;
             }
 
