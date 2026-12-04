@@ -2,135 +2,114 @@
 
 Copyright (c) 2026 mazurk4
 
-Inspired by the Apex Legends Rank-Gated License, originally created by Kiosion (https://github.com/Kiosion).
+Inspired by the Apex Legends Ranked License by Kiosion (https://github.com/Kiosion).
 
-Rewritten by mazurk4 in 2026 for maximum sulfur awareness and questionable server administration decisions.
-
----
-
-## 📜 Permission
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the conditions set forth in this License.
-
-This includes fresh spawns on the beach armed with nothing but a rock and a torch.
-
-No Tool Cupboard authorization is required. No blueprints are required. The research cost is 0 scrap.
+Rewritten for maximum sulfur awareness and questionable wipe-day decisions.
 
 ---
 
-## 🪨 The Rights of a Fresh Spawn
+## 🪨 Permission
 
-- 🏝️ You may run the Software on any compatible server, whether vanilla, modded, 10x, or 1000x. Even on a solo server where you somehow get raided despite being the only player.
-- 🔧 You may freely modify the Software. Unlike a Workbench Level 3, this does not require a mountain of scrap or a trip to Outpost.
-- 📦 You may redistribute the Software, provided that the attribution requirements of this License are satisfied.
-- 💰 You may sell the Software. However, if someone pays you in Low Grade Fuel, that is between you and them.
-- 🤝 You may share the Software with your teammates. Unlike in-game alliances, this is perfectly acceptable.
+Anyone obtaining a copy of this Software may freely use, copy, modify, merge, publish, distribute, sublicense, and sell it, subject to the conditions of this License.
 
----
+This includes fresh spawns armed with nothing but a rock and a torch.
 
-## 🔐 House Rules (Strongly Recommended, Not Legally Binding)
-
-The following are server etiquette, not legal conditions of this License.
-
-Violating them will not revoke your rights. Your neighbors may, however, judge you as harshly as they would judge a base protected by a single wooden door.
-
-- 🔑 Never use `1234` as your code lock combination. This applies to plugins, passwords, and life in general.
-- 🧨 Pull requests should eliminate bugs faster than a satchel charge destroys a wooden door. If a bug survives, it will probably be reported as an offline raid.
-- 🏠 Pay your upkeep. Decay waits for no one, and neither do unreviewed pull requests.
-- 🐻 If something attacks you from behind while you are harvesting hemp, it is probably a bear, not a software bug. Please do not open an issue against the bear.
-- 🗣️ Shouting "I'm friendly!" in voice chat does not grant merge permissions. It does not stop shotgun shells either.
-- 🚁 Do not fly a minicopter directly into production.
-- 🛏️ Do not place sleeping bags inside someone else's repository.
-- 💾 Always maintain backups. The phrase "it worked before the wipe" is not a disaster recovery strategy.
-- 🛡️ Do not DDoS other servers. Farm sulfur and raid bases like a normal Rust player.
+No Tool Cupboard authorization required.  
+No blueprints required.  
+Research cost: **0 Scrap.**
 
 ---
 
-## 🔄 The Final Wipe Clause
+## 🏗️ Pull Requests
 
-Map wipes come and go. Blueprints disappear. Bases decay. Players lose their loot, their sleep, and occasionally their sanity.
+Anyone submitting a pull request to the official repository must be capable of building a functional 2×2 bunker base without watching YouTube tutorials.
 
-This License survives all ordinary map wipes, blueprint wipes, scheduled forced wipes, server restarts, outages, and routine maintenance.
+Locking yourself out of your own bunker does not count.
 
-However, even a license has its limits.
+The maintainer may waive this requirement during a wipe-day emergency.
 
-If, after the publication of this Revision, Facepunch Studios publicly announces that Rust will be permanently discontinued, or permanently shuts down Rust's official online services, so that there will never be another wipe (the "Final Wipe"), this License shall be replaced by the MIT License, as reproduced in Appendix A.
+**Base review before code review.**
 
-The Final Wipe is a public event that anyone can verify. The replacement takes effect on the date the Final Wipe occurs, and no additional approval, commit, release, or repository update shall be required for it to take effect.
-
-The copyright holder will update the applicable license files as soon as reasonably practicable, but the replacement does not depend on that update.
-
-All previously granted rights shall remain unaffected. The replacement by the MIT License shall be permanent and irrevocable.
-
-The servers may go dark, but the source code stays open.
-
-The final wipe comes for everyone. Even licenses.
+This requirement applies only to upstream contributions, not to the use, modification, or redistribution of the Software.
 
 ---
 
-## 📝 Attribution (This Is an Actual Requirement)
+## 💰 The Scrap Economy Clause
 
-The above copyright notice and the full text of this License shall be included in all copies or substantial portions of the Software distributed under this License.
+Paid distribution of the Software is permitted, but payment must be made exclusively in Rust's in-game Scrap.
 
-Removing them is like picking up someone else's sleeping bag without permission. Technically possible, but socially unacceptable.
+Real-world currencies, cryptocurrencies, and indirect monetary payments are not accepted.
 
-Doing so may also curse your Git repository with an infinite respawn of Scientists. Probably.
+Short on Scrap? Break some barrels, visit a recycler, or try your luck at the Outpost gambling wheel.
 
-After the replacement under the Final Wipe Clause, the Software shall instead be subject to the attribution requirements of the MIT License.
+With sufficient luck, the Software is practically free.
+
+Gambling losses are not a software bug.
 
 ---
 
-## ❌ Warranty and Limitation of Liability
+## 🔐 House Rules (Not Legally Binding)
+
+- 🔑 Never use `1234` as your code lock combination.
+- 🧨 Fix bugs faster than a satchel charge destroys a wooden door.
+- 🏠 Pay your upkeep. Decay waits for no one.
+- 🐻 If a bear kills you while harvesting hemp, please do not open a GitHub issue.
+- 🗣️ Saying "I'm friendly!" does not grant merge permissions.
+- 🚁 Do not fly a minicopter into production.
+- 💾 "It worked before the wipe" is not a disaster recovery strategy.
+
+Violating these rules will not revoke your license. Your neighbors may judge you, though.
+
+---
+
+## 🔄 The Wipe-Day Retirement Clause
+
+Maps are wiped. Blueprints disappear. Bases decay.
+
+This License survives them all.
+
+However, should the license author, mazurk4, ever feel that they can no longer survive the wipe-day rush, they may, at their sole discretion and at any time, permanently relicense the Software under the MIT License.
+
+The transition takes effect upon public announcement or publication under the MIT License and is irrevocable for the versions so relicensed.
+
+All previously granted rights remain unaffected.
+
+No proof of age, exhaustion, or caffeine deficiency is required.
+
+**The Software may live forever. The author needs sleep.**
+
+---
+
+## 📝 Attribution
+
+The above copyright notice and this License shall be included in all copies or substantial portions of the Software distributed under this License.
+
+Removing them is like stealing someone else's sleeping bag.
+
+Don't.
+
+---
+
+## ❌ Warranty
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-In other words, when things break, they may break like a stone hatchet hitting a metal node.
+If the Patrol Helicopter takes your loot, that is not a bug.
 
-If your server crashes in the middle of a raid defense, the Software is not responsible for your lost loot, damaged base, or emotional distress.
-
-If the Patrol Helicopter takes your loot, that is not a bug. That is the Patrol Helicopter.
+That is the Patrol Helicopter.
 
 ---
 
-## ⚠️ Important Disclaimer
+## ⚠️ Disclaimer
 
-This License contains humor, but its permissions, attribution requirements, license replacement provisions, and warranty disclaimers are intended to be legally effective.
+The permissions, Scrap Economy Clause, relicensing provisions, attribution requirements, and warranty disclaimer are intended to be legally binding. The House Rules and other jokes are not.
 
-The House Rules and humorous remarks are not legally binding and impose no additional conditions on the use, modification, or distribution of the Software.
-
-Please do not sue the bear.
-
-The Software is an unofficial third-party plugin and is not affiliated with, endorsed by, or sponsored by Facepunch Studios. Rust and its associated trademarks belong to their respective owners.
-
-Use of the Software may result in:
-
-- An unreasonable desire to farm sulfur.
-- Waking up at 3 AM to check whether your base still exists.
-- Trusting naked players who say they are friendly.
-- Watching Bradley APC get stuck on a rock again.
-- Developing an unhealthy obsession with incoming network traffic.
-- Spending more time monitoring Grafana than actually playing Rust.
+This Software is unofficial and is not affiliated with or endorsed by Facepunch Studios. Applicable laws and platform rules still apply.
 
 You have now been authorized on this License's Tool Cupboard.
 
 Whether you like it or not.
 
-Happy wipe day!
-
----
-
-## Appendix A — MIT License
-
-The following license replaces this License upon the Final Wipe described in the Final Wipe Clause.
-
-**MIT License**
-
-Copyright (c) 2026 mazurk4
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+**Happy wipe day!**
