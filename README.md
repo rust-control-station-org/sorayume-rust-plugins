@@ -10,7 +10,7 @@ sorayume の Rust サーバーで利用している Oxide/uMod プラグイン�
 
 | プラグイン | 用途 | バージョン | 使い方 |
 | --- | --- | --- | --- |
-| AutoReply | `!vip`・`!discord`・`!kit`・`!rules`・`!admin` に本人だけへ自動返信 | 1.4.0 | [クイックスタート](sorayume-AutoReply/クイックスタート.md) / [詳細](sorayume-AutoReply/README.md) |
+| AutoReply | 設定ファイルで登録したチャットのトリガー（初期値は `!vip`・`!discord`・`!kit`・`!rules`・`!admin`）に本人だけへ自動返信。`!help` で一覧を表示 | 1.5.0 | [クイックスタート](sorayume-AutoReply/クイックスタート.md) / [詳細](sorayume-AutoReply/README.md) |
 | CheckJump | 管理者向けの垂直テレポート | 1.1.0 | [クイックスタート](sorayume-CheckJump/クイックスタート.md) / [詳細](sorayume-CheckJump/README.md) |
 | SoloServerRules | Code Lock の他者によるコード入力と、寝袋・ベッドの他者への割り当てを制限 | 1.2.0 | [クイックスタート](sorayume-SoloServerRules/クイックスタート.md) / [詳細](sorayume-SoloServerRules/README.md) |
 | PowerPlantFuseRefill | パワープラントのヘビーヒューズ補充と状態・推定寿命の表示 | 1.0.0 | [クイックスタート](sorayume-PowerPlantFuseRefill/クイックスタート.md) / [詳細](sorayume-PowerPlantFuseRefill/README.md) |
