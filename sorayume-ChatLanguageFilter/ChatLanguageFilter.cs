@@ -11,8 +11,8 @@ using UnityEngine;
 
 namespace Oxide.Plugins
 {
-    [Info("sorayume-ChatLanguageFilter", "mazurk4", "1.3.0")]
-    [Description("Restricts selected languages (Hangul, Vietnamese, Simplified/Traditional Chinese, English) in global chat. Can be switched on/off and configured by console/RCON command.")]
+    [Info("sorayume-ChatLanguageFilter", "mazurk4", "1.4.0")]
+    [Description("Restricts selected languages (Hangul, Vietnamese, Simplified/Traditional Chinese, Cyrillic, English) in global chat. Can be switched on/off and configured by console/RCON command.")]
     public class ChatLanguageFilter : RustPlugin
     {
         // Oxide がロード時に設定する（BetterChat がなければ null）。
@@ -27,7 +27,8 @@ namespace Oxide.Plugins
         private const int BetterChatCancelBoth = 2;
 
         // 制限対象として指定できる言語 ID（表示順）。
-        private static readonly string[] LanguageIds = { "ko", "vi", "zh-hans", "zh-hant", "en" };
+        // 設定ファイルの項目名は互換のため 1.3.0 のまま（cyrillic を含まない）。
+        private static readonly string[] LanguageIds = { "ko", "vi", "zh-hans", "zh-hant", "cyrillic", "en" };
 
         // ハングル（字母・互換字母・拡張・音節・半角）。
         private static readonly Regex HangulRegex = new Regex(
@@ -83,7 +84,7 @@ namespace Oxide.Plugins
                 foreach (string id in RestrictedLanguages)
                 {
                     if (NormalizeId(id) == null)
-                        return "unknown language \"" + id + "\" (use ko, vi, zh-hans, zh-hant, en)";
+                        return "unknown language \"" + id + "\" (use " + string.Join(", ", LanguageIds) + ")";
                 }
                 return null;
             }
@@ -134,6 +135,7 @@ namespace Oxide.Plugins
                 ["Language.vi"] = "Vietnamese",
                 ["Language.zh-hans"] = "Simplified Chinese",
                 ["Language.zh-hant"] = "Traditional Chinese",
+                ["Language.cyrillic"] = "Cyrillic characters (Russian, Ukrainian, etc.)",
                 ["Language.en"] = "English",
                 ["NoPermission"] = "You do not have permission to use this command.",
                 ["ConfigInvalid"] = "The ChatLanguageFilter config is invalid. Fix it and reload the plugin.",
@@ -159,6 +161,7 @@ namespace Oxide.Plugins
                 ["Language.vi"] = "ベトナム語",
                 ["Language.zh-hans"] = "簡体字の中国語",
                 ["Language.zh-hant"] = "繁体字の中国語",
+                ["Language.cyrillic"] = "キリル文字（ロシア語・ウクライナ語など）",
                 ["Language.en"] = "英語",
                 ["NoPermission"] = "このコマンドを実行する権限がありません。",
                 ["ConfigInvalid"] = "ChatLanguageFilter の設定が不正です。修正してからプラグインを再読み込みしてください。",
@@ -184,6 +187,7 @@ namespace Oxide.Plugins
                 ["Language.vi"] = "베트남어",
                 ["Language.zh-hans"] = "중국어 간체",
                 ["Language.zh-hant"] = "중국어 번체",
+                ["Language.cyrillic"] = "키릴 문자(러시아어, 우크라이나어 등)",
                 ["Language.en"] = "영어",
                 ["NoPermission"] = "이 명령을 사용할 권한이 없습니다.",
                 ["ConfigInvalid"] = "ChatLanguageFilter 설정이 올바르지 않습니다. 수정한 뒤 플러그인을 다시 불러오세요.",
@@ -201,6 +205,58 @@ namespace Oxide.Plugins
                 ["UsageAdd"] = "사용법: chatfilter.add <언어> [언어...]  지정 가능: {0}",
                 ["UsageRemove"] = "사용법: chatfilter.remove <언어> [언어...]  지정 가능: {0}"
             }, this, "ko");
+
+            lang.RegisterMessages(new Dictionary<string, string>
+            {
+                ["Restricted"] = "<color=#FF6666>[Chat Filter]</color> Из-за повторяющихся конфликтов в чате сообщения в глобальном чате временно ограничены. Ограничено: {0}.",
+                ["Language.ko"] = "хангыль",
+                ["Language.vi"] = "вьетнамский язык",
+                ["Language.zh-hans"] = "упрощённый китайский",
+                ["Language.zh-hant"] = "традиционный китайский",
+                ["Language.cyrillic"] = "кириллица (русский, украинский и др.)",
+                ["Language.en"] = "английский язык",
+                ["NoPermission"] = "У вас нет прав на использование этой команды.",
+                ["ConfigInvalid"] = "Конфигурация ChatLanguageFilter неверна. Исправьте её и перезагрузите плагин.",
+                ["ConfigSaveFailed"] = "Настройка применена, но не сохранена. После перезагрузки она будет отменена.",
+                ["On"] = "вкл.",
+                ["Off"] = "выкл.",
+                ["None"] = "нет",
+                ["Status"] = "Фильтр языков чата: {0}. Ограничено в глобальном чате: {1}. Доступно: {2}",
+                ["Enabled"] = "Фильтр языков чата включён. Ограничено в глобальном чате: {0}",
+                ["Disabled"] = "Фильтр языков чата выключен. В глобальном чате можно использовать любые языки.",
+                ["Added"] = "Список ограниченных языков обновлён: {0}",
+                ["Removed"] = "Список ограниченных языков обновлён: {0}",
+                ["UnknownLanguage"] = "Неизвестный язык: {0}. Доступно: {1}",
+                ["UsageOnOff"] = "Использование: chatfilter.on / chatfilter.off (без аргументов)",
+                ["UsageAdd"] = "Использование: chatfilter.add <язык> [язык...]  Доступно: {0}",
+                ["UsageRemove"] = "Использование: chatfilter.remove <язык> [язык...]  Доступно: {0}"
+            }, this, "ru");
+
+            lang.RegisterMessages(new Dictionary<string, string>
+            {
+                ["Restricted"] = "<color=#FF6666>[Chat Filter]</color> Через повторювані конфлікти в чаті повідомлення в глобальному чаті тимчасово обмежено. Обмежено: {0}.",
+                ["Language.ko"] = "хангиль",
+                ["Language.vi"] = "в'єтнамська мова",
+                ["Language.zh-hans"] = "спрощена китайська",
+                ["Language.zh-hant"] = "традиційна китайська",
+                ["Language.cyrillic"] = "кирилиця (українська, російська тощо)",
+                ["Language.en"] = "англійська мова",
+                ["NoPermission"] = "У вас немає дозволу на використання цієї команди.",
+                ["ConfigInvalid"] = "Конфігурація ChatLanguageFilter недійсна. Виправте її та перезавантажте плагін.",
+                ["ConfigSaveFailed"] = "Налаштування застосовано, але не збережено. Після перезавантаження воно буде скасоване.",
+                ["On"] = "увімк.",
+                ["Off"] = "вимк.",
+                ["None"] = "немає",
+                ["Status"] = "Фільтр мов чату: {0}. Обмежено в глобальному чаті: {1}. Доступно: {2}",
+                ["Enabled"] = "Фільтр мов чату увімкнено. Обмежено в глобальному чаті: {0}",
+                ["Disabled"] = "Фільтр мов чату вимкнено. У глобальному чаті можна використовувати будь-які мови.",
+                ["Added"] = "Список обмежених мов оновлено: {0}",
+                ["Removed"] = "Список обмежених мов оновлено: {0}",
+                ["UnknownLanguage"] = "Невідома мова: {0}. Доступно: {1}",
+                ["UsageOnOff"] = "Використання: chatfilter.on / chatfilter.off (без аргументів)",
+                ["UsageAdd"] = "Використання: chatfilter.add <мова> [мова...]  Доступно: {0}",
+                ["UsageRemove"] = "Використання: chatfilter.remove <мова> [мова...]  Доступно: {0}"
+            }, this, "uk");
         }
 
         private string Message(string key, string userId, params object[] args)
@@ -347,6 +403,7 @@ namespace Oxide.Plugins
                     case "vi": match = vietnamese; break;
                     case "zh-hans": match = ContainsAny(text, SimplifiedChars); break;
                     case "zh-hant": match = ContainsAny(text, TraditionalChars); break;
+                    case "cyrillic": match = ContainsCyrillicWord(text); break;
                     case "en": match = !vietnamese && IsMostlyEnglish(text); break;
                     default: match = false; break;
                 }
@@ -361,6 +418,22 @@ namespace Oxide.Plugins
             foreach (char c in text)
             {
                 if (chars.Contains(c))
+                    return true;
+            }
+            return false;
+        }
+
+        // キリル文字（基本・補助・拡張 A〜C）の文字が2文字以上続けば、ロシア語・ウクライナ語などの発言とみなす。
+        // 1文字だけの場合は、顔文字の Д（例: (´Д｀)）を止めないため通す。
+        private static bool ContainsCyrillicWord(string text)
+        {
+            int run = 0;
+            foreach (char c in text)
+            {
+                bool cyrillic = char.IsLetter(c) && ((c >= '\u0400' && c <= '\u052F') || (c >= '\u1C80' && c <= '\u1C8F')
+                    || (c >= '\u2DE0' && c <= '\u2DFF') || (c >= '\uA640' && c <= '\uA69F'));
+                run = cyrillic ? run + 1 : 0;
+                if (run >= 2)
                     return true;
             }
             return false;
