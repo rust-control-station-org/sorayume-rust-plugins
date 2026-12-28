@@ -18,6 +18,7 @@ sorayume の Rust サーバーで利用している Oxide/uMod プラグイン�
 | MonumentReset | モニュメントのパズル・箱・NPC を手動リセット | 1.1.0 | [クイックスタート](sorayume-MonumentReset/クイックスタート.md) / [詳細](sorayume-MonumentReset/README.md) |
 | Wabi | 対象・期限付きの補填配布と受領履歴の管理 | 1.1.0 | [クイックスタート](sorayume-wabi/クイックスタート.md) / [詳細](sorayume-wabi/README.md) |
 | ChatLanguageFilter | グローバルチャットで指定した言語（ハングル・ベトナム語・簡体字・繁体字・英語）の発言を制限。韓国語のメッセージにも対応 | 1.3.0 | [クイックスタート](sorayume-ChatLanguageFilter/クイックスタート.md) / [詳細](sorayume-ChatLanguageFilter/README.md) |
+| TradeChatNotice | グローバルチャットの物資の受け渡し・取引の発言（英語・日本語・韓国語・中国語・ロシア語）を検出し、本人と全体に注意を送る。5言語のメッセージに対応 | 1.0.0 | [クイックスタート](sorayume-TradeChatNotice/クイックスタート.md) / [詳細](sorayume-TradeChatNotice/README.md) |
 
 ## 導入
 
