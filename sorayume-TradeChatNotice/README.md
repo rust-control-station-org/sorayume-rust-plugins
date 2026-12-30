@@ -9,7 +9,8 @@
 - 発言そのものは止めず、通常どおり表示する。案内は発言がチャット欄に出た直後（約0.2秒後）に届く。
 - チームチャットは対象外。
 
-- 作者: `mazurk4`。バージョン: `1.0.0`。
+- 作者: `mazurk4`。バージョン: `1.0.1`。
+- 変更履歴: 1.0.1 で、検出したときに、注意を送った結果をサーバーのログに1行残すようにした。
 - 提供元: 自作。
 - ライセンス: [Rust Wipe-Day License (Revision 1)](../LICENSE)（Wabi 以外の本リポジトリのプラグイン共通）。
 - 対応: Oxide/Rust。必須の追加プラグインなし。Carbon は未検証。
@@ -74,13 +75,28 @@
 - Oxide は、ほかのプラグインが発言を止めても、すべてのプラグインの `OnPlayerChat` を呼ぶ。そのため sorayume-ChatLanguageFilter などが止めた発言にも、本プラグインは案内を送る。
 - 本プラグインは発言の表示を変えず、案内だけを送る。Better Chat との実際の併用は未確認。
 
+## ログ
+
+受け渡しの発言を検出するたびに、サーバーのログ（`oxide/logs/`）に1行残す。発言の本文・プレイヤーの名前・ID は書かない。
+
+```text
+[TradeChatNotice] Trade chat matched (送你|送給|...): player notice sent (zh), broadcast sent to 7 player(s).
+[TradeChatNotice] Trade chat matched (谁要|...): player notice sent (zh), broadcast skipped (cooldown, 533s left).
+```
+
+- `player notice`: 本人への注意。`sent (<言語>)`、間隔中の `skipped (cooldown, <残り秒数> left)`、案内の前に切断した場合の `not sent (speaker left)`。
+- `broadcast`: 全体への注意。`sent to <人数> player(s)`（発言者を除くオンラインの人数）か、間隔中の `skipped (...)`。
+- 一致したパターンは80文字で切り詰める。
+
 ## 導入・更新・撤去
 
 `TradeChatNotice.cs` を `oxide/plugins/TradeChatNotice.cs` に配置する。更新も同名で上書きし、必要なら `oxide.reload TradeChatNotice` を実行する。\
-発言の内容やプレイヤーデータは保存しない。外部通信はない。ワイプで初期化する独自データもない。\
+発言の内容やプレイヤーデータは保存しない（ログにも本文・名前・ID は書かない）。外部通信はない。ワイプで初期化する独自データもない。\
 更新前に `.cs`、設定ファイル、言語ファイルをバックアップする。撤去は `oxide.unload TradeChatNotice` の後に本体を配置先から移動する。
 
 ## 検証
+
+2026-12-31、1.0.1 を Rust 公開版と Oxide.Rust 2.0.7894・2.0.7994 の参照アセンブリに対して、エラー・警告なしでコンパイル。代替 API の通常テストで、送った結果・間隔による省略・切断のログの行と、ログに発言の本文を書かないことを確認した。
 
 2026-12-28、1.0.0 を Rust 公開版と Oxide.Rust 2.0.7894・2.0.7994 の参照アセンブリに対して、エラー・警告なしでコンパイル。代替 API の通常テストで次を確認した。
 

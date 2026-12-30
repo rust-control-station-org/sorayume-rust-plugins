@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/rust-control-station-org/sorayume-rust-plugins",
+  "plugins": {
+    "AutoReply": {
+      "title": "sorayume-AutoReply",
+      "author": "mazurk4",
+      "version": "1.5.0",
+      "path": "sorayume-AutoReply/AutoReply.cs",
+      "install_as": "oxide/plugins/AutoReply.cs",
+      "sha256": "2353e3567d0956c1c22757a4c43715c9db7a44d843772658f441c70e8c46c724",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-AutoReply/AutoReply.cs"
+    },
+    "ChatLanguageFilter": {
+      "title": "sorayume-ChatLanguageFilter",
+      "author": "mazurk4",
+      "version": "1.4.0",
+      "path": "sorayume-ChatLanguageFilter/ChatLanguageFilter.cs",
+      "install_as": "oxide/plugins/ChatLanguageFilter.cs",
+      "sha256": "94b39eaa2c4b3f93844ad5bf523353d925a693b4b8ac51a82f41010e92f87f16",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-ChatLanguageFilter/ChatLanguageFilter.cs"
+    },
+    "CheckJump": {
+      "title": "sorayume-CheckJump",
+      "author": "mazurk4",
+      "version": "1.1.0",
+      "path": "sorayume-CheckJump/CheckJump.cs",
+      "install_as": "oxide/plugins/CheckJump.cs",
+      "sha256": "9564e9449e83d8f786dc21692f539349942cdc979264e4f5d333fde78f893bae",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-CheckJump/CheckJump.cs"
+    },
+    "LighthouseAutoRepair": {
+      "title": "sorayume-LighthouseAutoRepair",
+      "author": "mazurk4",
+      "version": "1.0.0",
+      "path": "sorayume-LighthouseAutoRepair/LighthouseAutoRepair.cs",
+      "install_as": "oxide/plugins/LighthouseAutoRepair.cs",
+      "sha256": "191a80d1b20974713fab6c14154d85c825ab72475055351a172b731aa4d9d565",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-LighthouseAutoRepair/LighthouseAutoRepair.cs"
+    },
+    "MonumentReset": {
+      "title": "sorayume-MonumentReset",
+      "author": "mazurk4",
+      "version": "1.1.0",
+      "path": "sorayume-MonumentReset/MonumentReset.cs",
+      "install_as": "oxide/plugins/MonumentReset.cs",
+      "sha256": "f7c3bd6f76a66a5ef7b5459043cf8aceb18659f164860cae9afbc754c9b6504b",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-MonumentReset/MonumentReset.cs"
+    },
+    "PowerPlantFuseRefill": {
+      "title": "sorayume-PowerPlantFuseRefill",
+      "author": "mazurk4",
+      "version": "1.0.0",
+      "path": "sorayume-PowerPlantFuseRefill/PowerPlantFuseRefill.cs",
+      "install_as": "oxide/plugins/PowerPlantFuseRefill.cs",
+      "sha256": "075726b04763d9208d66bdafe9c616df662451d427f3101d849eaede90a0272a",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-PowerPlantFuseRefill/PowerPlantFuseRefill.cs"
+    },
+    "SoloServerRules": {
+      "title": "sorayume-SoloServerRules",
+      "author": "mazurk4",
+      "version": "1.2.0",
+      "path": "sorayume-SoloServerRules/SoloServerRules.cs",
+      "install_as": "oxide/plugins/SoloServerRules.cs",
+      "sha256": "112d29972a7621941696aa3bd43d5ccad05aade99936eec3debadc72a2b589b5",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-SoloServerRules/SoloServerRules.cs"
+    },
+    "TradeChatNotice": {
+      "title": "sorayume-TradeChatNotice",
+      "author": "mazurk4",
+      "version": "1.0.1",
+      "path": "sorayume-TradeChatNotice/TradeChatNotice.cs",
+      "install_as": "oxide/plugins/TradeChatNotice.cs",
+      "sha256": "307f6ee540e70f025e73c168d7d2ee6266c3ee2e126db7330e655064364339b1",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-TradeChatNotice/TradeChatNotice.cs"
+    },
+    "Wabi": {
+      "title": "sorayume-wabi",
+      "author": "mazurk4",
+      "version": "1.1.0",
+      "path": "sorayume-wabi/Wabi.cs",
+      "install_as": "oxide/plugins/Wabi.cs",
+      "sha256": "0748da433d2ba9ae435b1e29d8f6f8dbb0458badb573c79a3a01d0f6bf69a5f3",
+      "download_url": "https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/sorayume-wabi/Wabi.cs"
+    }
+  }
+}

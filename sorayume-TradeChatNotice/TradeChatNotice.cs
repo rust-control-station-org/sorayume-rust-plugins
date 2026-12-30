@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 
 namespace Oxide.Plugins
 {
-    [Info("sorayume-TradeChatNotice", "mazurk4", "1.0.0")]
+    [Info("sorayume-TradeChatNotice", "mazurk4", "1.0.1")]
     [Description("Detects global chat about handing over, trading or selling items (en/ja/ko/zh/ru), privately reminds the speaker that global chat is logged, and posts a general notice to other players.")]
     public class TradeChatNotice : RustPlugin
     {
@@ -368,36 +368,60 @@ namespace Oxide.Plugins
         // -------------------------------------------------------------------
         private object OnPlayerChat(BasePlayer player, string message, Chat.ChatChannel channel)
         {
-            if (player == null || channel != Chat.ChatChannel.Global || FindMatch(message) == null)
+            if (player == null || channel != Chat.ChatChannel.Global)
+                return null;
+            string match = FindMatch(message);
+            if (match == null)
                 return null;
 
             float now = UnityEngine.Time.realtimeSinceStartup;
             float last;
             bool notifyPlayer = !lastPlayerNotice.TryGetValue(player.userID, out last) || now - last >= config.PlayerCooldown.Value;
             bool broadcast = now - lastBroadcast >= config.BroadcastCooldown.Value;
+            string playerSkipped = notifyPlayer ? null : "cooldown, " + Remaining(config.PlayerCooldown.Value - (now - last)) + " left";
+            string broadcastSkipped = broadcast ? null : "cooldown, " + Remaining(config.BroadcastCooldown.Value - (now - lastBroadcast)) + " left";
             if (notifyPlayer) lastPlayerNotice[player.userID] = now;
             if (broadcast) lastBroadcast = now;
+            // 送った結果をサーバーのログに残す（発言の本文・名前・ID は書かない。検出したときだけ）。
+            string matched = "Trade chat matched (" + Shorten(match) + "): ";
             if (!notifyPlayer && !broadcast)
+            {
+                Puts(matched + "player notice skipped (" + playerSkipped + "), broadcast skipped (" + broadcastSkipped + ").");
                 return null;
+            }
 
             string playerLanguage = MessageLanguage(message, player.UserIDString);
             ulong speaker = player.userID;
             timer.Once(NoticeDelaySeconds, () =>
             {
+                string playerResult = playerSkipped != null ? "skipped (" + playerSkipped + ")" : "not sent (speaker left)";
                 if (notifyPlayer && player != null && player.IsConnected)
+                {
                     SendReply(player, lang.GetMessageByLanguage("Notice.Player", this, playerLanguage));
+                    playerResult = "sent (" + playerLanguage + ")";
+                }
+                string broadcastResult = "skipped (" + broadcastSkipped + ")";
                 if (broadcast)
                 {
+                    int sent = 0;
                     foreach (BasePlayer other in BasePlayer.activePlayerList)
                     {
                         if (other == null || !other.IsConnected || other.userID == speaker)
                             continue;
                         SendReply(other, lang.GetMessageByLanguage("Notice.Broadcast", this, PlayerLanguage(other.UserIDString)));
+                        sent++;
                     }
+                    broadcastResult = "sent to " + sent + " player(s)";
                 }
+                Puts(matched + "player notice " + playerResult + ", broadcast " + broadcastResult + ".");
             });
             return null;
         }
+
+        private static string Remaining(double seconds) => Math.Max(1, (int)Math.Ceiling(seconds)) + "s";
+
+        // ログに書くパターンは長すぎないよう切り詰める。
+        private static string Shorten(string pattern) => pattern.Length > 80 ? pattern.Substring(0, 80) + "..." : pattern;
 
         private void OnPlayerDisconnected(BasePlayer player, string reason)
         {

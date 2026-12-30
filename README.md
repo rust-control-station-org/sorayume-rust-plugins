@@ -18,7 +18,7 @@ sorayume の Rust サーバーで利用している Oxide/uMod プラグイン�
 | MonumentReset | モニュメントのパズル・箱・NPC を手動リセット | 1.1.0 | [クイックスタート](sorayume-MonumentReset/クイックスタート.md) / [詳細](sorayume-MonumentReset/README.md) |
 | Wabi | 対象・期限付きの補填配布と受領履歴の管理 | 1.1.0 | [クイックスタート](sorayume-wabi/クイックスタート.md) / [詳細](sorayume-wabi/README.md) |
 | ChatLanguageFilter | グローバルチャットで指定した言語（ハングル・ベトナム語・簡体字・繁体字・キリル文字・英語）の発言を制限。韓国語・ロシア語・ウクライナ語のメッセージにも対応 | 1.4.0 | [クイックスタート](sorayume-ChatLanguageFilter/クイックスタート.md) / [詳細](sorayume-ChatLanguageFilter/README.md) |
-| TradeChatNotice | グローバルチャットの物資の受け渡し・取引の発言（英語・日本語・韓国語・中国語・ロシア語）を検出し、本人と全体に注意を送る。5言語のメッセージに対応 | 1.0.0 | [クイックスタート](sorayume-TradeChatNotice/クイックスタート.md) / [詳細](sorayume-TradeChatNotice/README.md) |
+| TradeChatNotice | グローバルチャットの物資の受け渡し・取引の発言（英語・日本語・韓国語・中国語・ロシア語）を検出し、本人と全体に注意を送る。5言語のメッセージに対応 | 1.0.1 | [クイックスタート](sorayume-TradeChatNotice/クイックスタート.md) / [詳細](sorayume-TradeChatNotice/README.md) |
 
 ## 導入
 
@@ -31,6 +31,42 @@ sorayume の Rust サーバーで利用している Oxide/uMod プラグイン�
 例: `sorayume-wabi/Wabi.cs` の配置先は `oxide/plugins/Wabi.cs` です。`sorayume-` は配布ディレクトリと表示名に付く名前で、`.cs` の名前には付けません。
 
 導入仕様: [uMod Plugin installation](https://umod.org/documentation/plugins/installation)。
+
+## 更新の確認
+
+各プラグインの版は、ルートの [versions.json](versions.json) にまとめています。プラグインを更新するたびに、この一覧も同時に更新します。
+
+```text
+https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/versions.json
+```
+
+| 項目 | 内容 |
+| --- | --- |
+| `schema_version` | 一覧の形式の版（現在は `1`）。項目の意味を変えるときに上げます。 |
+| `plugins.<名前>.version` | プラグインの版（`.cs` の `Info` と同じ値）。 |
+| `plugins.<名前>.sha256` | 公開している `.cs` の SHA-256。手元のファイルと比べると、版が同じままの修正も検知できます。 |
+| `plugins.<名前>.install_as` | サーバーでの配置先。 |
+| `plugins.<名前>.download_url` | `.cs` を直接ダウンロードする URL。 |
+
+例: 公開されている版の一覧を表示します（`curl` と `jq` を使用）。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/versions.json \
+  | jq -r '.plugins | to_entries[] | "\(.key) \(.value.version)"'
+```
+
+例: サーバーのディレクトリ（`oxide/` の親）で実行し、導入済みのプラグインのうち、公開版と内容が異なるものを表示します。手元で `.cs` を書き換えている場合も表示されます。
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/rust-control-station-org/sorayume-rust-plugins/main/versions.json \
+  | jq -r '.plugins[] | [.install_as, .version, .sha256] | @tsv' \
+  | while IFS="$(printf '\t')" read -r file version sha; do
+      [ -f "$file" ] || continue
+      [ "$(sha256sum "$file" | cut -d' ' -f1)" = "$sha" ] || echo "$file: 公開版 $version と異なる"
+    done
+```
+
+更新の通知を RSS リーダーで受け取る場合は、このリポジトリのコミットのフィード（`https://github.com/rust-control-station-org/sorayume-rust-plugins/commits/main.atom`）を登録してください。raw.githubusercontent.com の内容は、更新から数分遅れて反映されることがあります。
 
 ## 言語・更新・撤去
 
